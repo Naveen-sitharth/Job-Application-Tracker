@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A private workspace to organize and track your job applications." />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Dashboard | Placement Tracker</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="Placement Tracker dashboard"><span class="brand-mark" aria-hidden="true">P</span><span>Placement<span class="brand-light">Tracker</span></span></a>
+        <p class="nav-label">Workspace</p>
+        <nav class="main-nav" aria-label="Application views">
+          <a class="nav-link is-active" href="#dashboard" data-view="all" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>Dashboard</a>
+          <a class="nav-link" href="#applications" data-view="all"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>All Applications<span class="nav-count" data-stat="total">0</span></a>
+          <a class="nav-link" href="#applications" data-view="applied"><span class="nav-status dot-applied"></span>Applied<span class="nav-count" data-stat="applied">0</span></a>
+          <a class="nav-link" href="#applications" data-view="shortlisted"><span class="nav-status dot-shortlisted"></span>Shortlisted<span class="nav-count" data-stat="shortlisted">0</span></a>
+          <a class="nav-link" href="#applications" data-view="interview"><span class="nav-status dot-interview"></span>Interview<span class="nav-count" data-stat="interview">0</span></a>
+          <a class="nav-link" href="#applications" data-view="selected"><span class="nav-status dot-selected"></span>Selected<span class="nav-count" data-stat="selected">0</span></a>
+          <a class="nav-link" href="#applications" data-view="rejected"><span class="nav-status dot-rejected"></span>Rejected<span class="nav-count" data-stat="rejected">0</span></a>
+        </nav>
+        <div class="sidebar-note"><span class="note-icon" aria-hidden="true">✦</span><p>Small steps add up. Keep your job search moving.</p></div>
+        <div class="sidebar-footer"><span class="online-dot"></span> Your personal workspace</div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <p class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong id="breadcrumb-title">Dashboard</strong></p>
+          <div class="account-controls"><span class="avatar" id="user-avatar" aria-hidden="true">L</span><span class="signed-in-user" id="signed-in-user-name"></span></div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading" aria-labelledby="page-title">
+            <div><p class="section-kicker" id="today-date">YOUR CAREER, ORGANIZED</p><h1 id="page-title">Dashboard</h1><p class="page-description" id="welcome-copy">A clear view of your applications and what comes next.</p></div>
+            <button class="button button-primary" id="add-application-button" type="button"><span aria-hidden="true">＋</span> Add Application</button>
+          </section>
+
+          <section class="stats-grid" aria-label="Application statistics">
+            <article class="stat-card stat-total"><div class="stat-topline"><span>Total Applications</span><span class="stat-icon" aria-hidden="true">▤</span></div><p class="stat-value" data-stat="total">0</p><p class="stat-caption">Across your job search</p></article>
+            <article class="stat-card stat-applied"><div class="stat-topline"><span>Applied</span><span class="stat-icon" aria-hidden="true">↗</span></div><p class="stat-value" data-stat="applied">0</p><p class="stat-caption">Waiting for a response</p></article>
+            <article class="stat-card stat-shortlisted"><div class="stat-topline"><span>Shortlisted</span><span class="stat-icon" aria-hidden="true">☆</span></div><p class="stat-value" data-stat="shortlisted">0</p><p class="stat-caption">Moving to the next step</p></article>
+            <article class="stat-card stat-selected"><div class="stat-topline"><span>Selected</span><span class="stat-icon" aria-hidden="true">✓</span></div><p class="stat-value" data-stat="selected">0</p><p class="stat-caption">Offers and successes</p></article>
+            <article class="stat-card stat-rejected"><div class="stat-topline"><span>Rejected</span><span class="stat-icon" aria-hidden="true">—</span></div><p class="stat-value" data-stat="rejected">0</p><p class="stat-caption">Keep looking ahead</p></article>
+          </section>
+
+          <section class="analytics-grid" aria-label="Application analytics">
+            <article class="panel chart-panel status-chart-panel">
+              <div class="panel-heading"><div><h2>Application status</h2><p>A snapshot of where opportunities stand today.</p></div><span class="chart-eyebrow">BY STATUS</span></div>
+              <div class="donut-layout">
+                <div class="donut-wrap"><svg class="donut-chart" viewBox="0 0 144 144" role="img" aria-label="Application status distribution"><circle class="donut-track" cx="72" cy="72" r="54"></circle><g id="status-donut-segments"></g></svg><div class="donut-center"><strong id="donut-total">0</strong><span>applications</span></div></div>
+                <ul class="chart-legend" id="status-legend" aria-label="Status chart legend"></ul>
+              </div>
+            </article>
+            <article class="panel chart-panel activity-panel">
+              <div class="panel-heading"><div><h2>Application activity</h2><p>Applications submitted over the past six months.</p></div><span class="chart-eyebrow">6 MONTHS</span></div>
+              <div class="bar-chart" id="monthly-chart" role="img" aria-label="Monthly application activity"></div>
+            </article>
+            <article class="panel chart-panel journey-panel">
+              <div class="panel-heading"><div><h2>Current journey</h2><p>Current status counts, shown independently.</p></div><span class="chart-eyebrow">LIVE SNAPSHOT</span></div>
+              <div class="journey-list" id="journey-list"></div>
+              <p class="journey-note">Each application appears in its current status only. Rejected applications are listed separately; the graphic does not assume every application advances through every stage.</p>
+            </article>
+            <article class="panel analytics-summary">
+              <p class="section-kicker">AT A GLANCE</p><h2>Your search is taking shape.</h2>
+              <div class="summary-metrics"><div><span>Total</span><strong data-stat="total">0</strong></div><div><span>Active</span><strong data-stat="active">0</strong></div><div><span>Shortlisted</span><strong data-stat="shortlisted">0</strong></div><div><span>Interview</span><strong data-stat="interview">0</strong></div><div><span>Selected</span><strong data-stat="selected">0</strong></div></div>
+            </article>
+          </section>
+
+          <section class="panel applications-panel" id="applications" aria-labelledby="applications-title">
+            <div class="panel-heading"><div><h2 id="applications-title">All Applications</h2><p id="applications-subtitle">Track every opportunity in one place.</p></div><span class="record-count">0 applications</span></div>
+            <div class="toolbar" aria-label="Search and filter applications">
+              <label class="search-field"><span class="sr-only">Search by company or job role</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="application-search" type="search" placeholder="Search company or role..." /></label>
+              <label class="select-field"><span class="sr-only">Filter by status</span><select id="status-filter"><option value="all">All statuses</option><option value="applied">Applied</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview</option><option value="rejected">Rejected</option><option value="selected">Selected</option></select></label>
+              <label class="select-field sort-field"><span class="sr-only">Sort applications by date</span><select id="date-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Applications table" tabindex="0"><table><thead><tr><th scope="col">Company</th><th scope="col">Job Role</th><th scope="col">Applied Date</th><th scope="col">Status</th><th scope="col">Company Website</th><th scope="col">Actions</th></tr></thead><tbody id="applications-list"></tbody></table></div>
+          </section>
+          <footer class="page-footer">Placement Tracker <span aria-hidden="true">·</span> Your job search, in good hands.</footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="application-dialog" id="application-dialog" aria-labelledby="form-title">
+      <section class="panel form-panel">
+        <div class="panel-heading form-heading"><div><p class="section-kicker">KEEP EVERYTHING TOGETHER</p><h2 id="form-title">Application details</h2><p>Capture the details you’ll want at your fingertips.</p></div><span class="form-step">NEW ENTRY</span><button class="dialog-close" id="close-dialog-button" type="button" aria-label="Close form">×</button></div>
+        <form id="application-entry-form" novalidate>
+          <p class="form-message" id="application-form-message" role="status" aria-live="polite" hidden></p>
+          <div class="form-grid">
+            <div class="form-field"><label for="company-name">Company Name <span class="required-mark">*</span></label><input id="company-name" name="companyName" type="text" placeholder="e.g. Acme Inc." required /></div>
+            <div class="form-field"><label for="job-role">Job Role <span class="required-mark">*</span></label><input id="job-role" name="jobRole" type="text" placeholder="e.g. Product Designer" required /></div>
+            <div class="form-field"><label for="application-date">Application Date <span class="required-mark">*</span></label><input id="application-date" name="applicationDate" type="date" required /></div>
+            <div class="form-field"><label for="application-status">Application Status <span class="required-mark">*</span></label><select id="application-status" name="applicationStatus" required><option value="" disabled selected>Select a status</option><option value="Applied">Applied</option><option value="Shortlisted">Shortlisted</option><option value="Interview">Interview</option><option value="Rejected">Rejected</option><option value="Selected">Selected</option></select></div>
+            <div class="form-field form-field-wide"><label for="company-website">Company Website <span class="optional-label">Optional</span></label><input id="company-website" name="companyWebsite" type="url" placeholder="https://company.com" /></div>
+            <div class="form-field form-field-wide"><label for="job-description">Job Description <span class="optional-label">Optional</span></label><textarea id="job-description" name="jobDescription" rows="3" placeholder="A few details about the role..."></textarea></div>
+            <div class="form-field form-field-wide"><label for="application-notes">Notes <span class="optional-label">Optional</span></label><textarea id="application-notes" name="notes" rows="3" placeholder="Interview dates, follow-ups, or anything to remember..."></textarea></div>
+          </div>
+          <div class="form-actions"><p><span class="required-mark">*</span> Required fields</p><div class="form-action-buttons"><button class="button button-secondary" id="cancel-edit-button" type="button">Cancel</button><button class="button button-primary" id="application-submit-button" type="submit">Save Application <span aria-hidden="true">→</span></button></div></div>
+        </form>
+      </section>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
